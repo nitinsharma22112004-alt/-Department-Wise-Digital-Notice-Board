@@ -4,14 +4,33 @@ A modern, production-grade, frontend-only college portal engineered to digitize 
 
 ---
 
-## 🌟 Architecture & Tech Stack
+## 🚀 How to Deploy on Render (Free & 1-Click)
 
-- **Framework**: React.js (Vite)
-- **Routing**: `react-router-dom` with role-protected client-side routes
-- **Styling**: Modern CSS3 SaaS Dashboard styling with CSS variables, Glassmorphism, and responsive Grid/Flexbox
-- **Icons**: `lucide-react`
-- **Data & State Persistence**: `localStorage` (Changes made in Admin/Student views persist across sessions)
-- **Backend-Ready Separation**: Clean context and service interfaces (`AuthContext`, `NoticeContext`, `ToastContext`, `localStorage.js`) ready to connect to a real Node/Express/MongoDB API without redesigning the UI.
+This project is pre-configured for instant zero-configuration deployment on **[Render.com](https://render.com)** as a **Static Site**.
+
+### Method 1: Using Render Dashboard (Recommended)
+
+1. Log in to **[Render.com](https://dashboard.render.com/)**.
+2. Click **"New +"** in the top navigation bar and select **"Static Site"**.
+3. Connect your GitHub account and select your repository:  
+   👉 `nitinsharma22112004-alt/-Department-Wise-Digital-Notice-Board`
+4. Fill in the following settings:
+   - **Name:** `campus-digital-notice-board` (or any name you prefer)
+   - **Branch:** `main`
+   - **Build Command:** `npm install && npm run build`
+   - **Publish Directory:** `dist`
+5. *(Important for React Router)*: Render will automatically detect the included `public/_redirects` and `render.yaml` rule (`/* -> /index.html 200`), ensuring page refreshes and direct links like `/student/dashboard` never return 404 errors.
+6. Click **"Create Static Site"**.
+7. Render will build and deploy your site in ~1 minute and provide you with a live `https://<your-app>.onrender.com` URL!
+
+---
+
+### Method 2: Using Render Blueprint
+
+1. In your Render Dashboard, click **"New +"** &rarr; **"Blueprint"**.
+2. Select your repository: `nitinsharma22112004-alt/-Department-Wise-Digital-Notice-Board`.
+3. Render will automatically read the included `render.yaml` file and configure everything automatically.
+4. Click **"Apply"**.
 
 ---
 
@@ -39,39 +58,21 @@ Quickly test both roles using simulated authentication:
 - **`/login` (Portal Login)**: Role selection (Student vs. Admin), password visibility toggle, remember-me checkbox, and role-based redirects.
 
 ### 👨‍🎓 Student Dashboard (`/student/*`)
-- **`/student/dashboard`**:
-  - Personalized welcome banner showing student name, department, roll number, and year.
-  - Live metric cards (Total Circulars, Urgent Timetables, Branch Notices, Upcoming Events).
-  - Search & filter toolbar (Department, Category, Year, Sort).
-  - Notice cards with attachment badges and direct detail links.
+- **`/student/dashboard`**: Personalized welcome banner, stats cards, in-dashboard search & filters, and notice cards.
 - **`/student/notices`**: Stream-filtered circulars by category (Examination, Events, Holidays, Academic, Placement).
-- **`/student/profile`**: Editable student credentials (Name, Roll Number, Department, Year, Email, Phone) persisted to `localStorage`.
+- **`/student/profile`**: Editable student credentials persisted to `localStorage`.
 
 ### 🛡️ Admin Management Console (`/admin/*`)
-- **`/admin/dashboard`**:
-  - Live SaaS overview metrics (Total Circulars, Published & Live, Drafts, Departments).
-  - Recent announcements data table with status badges and quick view/edit/delete actions.
-  - System activity timeline & health monitor.
-  - Quick-action shortcuts.
-- **`/admin/manage-notices`**:
-  - Searchable, filterable management table (Title, Category, Department, Date, Status, Priority).
-  - Edit notice modal form with real-time save.
-  - Delete notice with confirmation dialog.
-- **`/admin/create-notice`**:
-  - Compose notices with Title, Department, Category, Academic Year, Priority level (Urgent/Normal), Publish & Expiry dates, short summary, full body text, and simulated PDF upload dropzone.
-  - Actions: **"Publish Notice"**, **"Save as Draft"**, and **"Live Preview Modal"**.
-- **`/admin/departments`**:
-  - Manage college faculties (CSE, IT, ECE, MECH, CIVIL, AIML).
-  - Add Department modal, Edit Department, and Delete Department.
-- **`/admin/categories`**:
-  - Manage notice taxonomies (Examination, Events, Holidays, Academic, Placement, General).
-  - Custom category color picker, description, and notice counter.
-- **`/admin/profile`**:
-  - Administrator staff profile management with instant local persistence.
+- **`/admin/dashboard`**: Live metrics, recent circulars data table with status badges (`Published` vs. `Draft`), audit activity timeline, and quick-action shortcuts.
+- **`/admin/manage-notices`**: Management table with inline **Edit Modal** and **Delete Confirmation Modal**.
+- **`/admin/create-notice`**: Compose circulars with Title, Category, Department, Year, Priority, Dates, Summary, Full Body, and **Simulated PDF Upload Dropzone**. Actions: "Publish Notice", "Save as Draft", and "Live Preview Modal".
+- **`/admin/departments`**: Add, Edit, and Delete department divisions (CSE, IT, ECE, MECH, CIVIL, AIML).
+- **`/admin/categories`**: Custom category color picker, description, and notice counter.
+- **`/admin/profile`**: Staff profile credentials with local persistence.
 
 ---
 
-## 🚀 Running the Project
+## 💻 Local Development
 
 ```bash
 # Start development server
@@ -80,5 +81,3 @@ npm run dev
 # Or build for production
 npm run build
 ```
-
-Open your browser at: **`http://localhost:5173`**
